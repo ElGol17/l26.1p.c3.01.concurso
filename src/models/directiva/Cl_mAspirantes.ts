@@ -36,4 +36,13 @@ export default class Cl_mAspirantes{
         }
     return aspirantesFiltrados;
     }
+    porcentajeCalificacionGeneral(): number {
+        let cantidadAspirantes = this.aspirantes.length;
+        if (cantidadAspirantes === 0) return 0;
+        let sumaNotas = 0;
+        this.aspirantes.forEach(aspirante => {
+            sumaNotas += aspirante.notaDefinitiva();
+        });
+        return (sumaNotas / (cantidadAspirantes * 20)) * 100;
+    }
 }

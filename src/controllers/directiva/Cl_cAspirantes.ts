@@ -32,5 +32,10 @@ export default class Cl_cAspirantes{
         this.modelo.setAspirantes(resultado.data);
         const listaAspirantes = this.modelo.getAspirantes(this.vista.soloAprobados)
         this.vista.mostrarAspirantes({aspirantes: listaAspirantes});
+        const txtPorcentaje = document.getElementById("txtPorcentaje");
+        if (txtPorcentaje) {
+            const porcentaje = this.modelo.porcentajeCalificacionGeneral();
+            txtPorcentaje.innerText = `${porcentaje.toFixed(2)}%`;
+        }
     }
 }

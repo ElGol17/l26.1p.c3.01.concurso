@@ -134,6 +134,23 @@ export default class Cl_vAspirantes implements I_vAspirantes{
         }
         contenedorReportes.innerHTML = `<h2 class="text fw-bold mb-4">Expedientes Detallados</h2>` + htmlReportesDetallados;
     }
+    mostrarPorcentajeGeneral(porcentaje: number): void {
+        let contenedorEstadisticas = document.getElementById("aspirantes_prct");
+        if (!contenedorEstadisticas) {
+            contenedorEstadisticas = document.createElement("div");
+            contenedorEstadisticas.id = "estadisticas_generales";
+            contenedorEstadisticas.className = "alert alert-primary d-flex align-items-center mb-4 shadow-sm border-0";
+            if (this.tblAspirantes && this.tblAspirantes.parentElement) {
+                this.tblAspirantes.parentElement.before(contenedorEstadisticas);
+            }
+        }
+        contenedorEstadisticas.innerHTML = `
+            <div class="me-3 fs-2"></div>
+            <div>
+                <span class="fs-6 text-dark">Porcentaje de Calificación de todos los Aspirantes: <strong>${porcentaje.toFixed(2)}%</strong></span>
+            </div>
+        `;
+    }
     mostrar(): void { 
         this.ui.removeAttribute("hidden"); 
     }

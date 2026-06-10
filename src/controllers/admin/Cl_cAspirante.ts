@@ -10,6 +10,7 @@ export default class Cl_cAspirante{
         this.vista.onAceptar(() => this.btAceptarOnClick());
         this.vista.onCancelar(() => this.btCancelarOnClick());
     }
+
     solicitarAspirante(callback: (aspirante: Cl_mAspirante | null) => void): void{
         this.callback = callback;
         this.vista.mostrar();
